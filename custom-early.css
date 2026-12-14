@@ -1,0 +1,43 @@
+/* LIG Agent ポータル 追加CSS（サイト本体のCSSより前に読み込む分）
+   読み込み位置: タグ設定「外部ファイルの事前読み込みタグ」 */
+
+/* ===== 求人詳細：文字サイズ／「会社を知る」テーブル・動画 ===== */
+.mod-jobDetailBox__iconBox .title { font-size:1.3em!important; font-weight:bold!important; }
+.mod-jobDetailBox__iconBox .copy { font-weight:normal!important; font-size:inherit!important; }
+.lig-know-table { width:100%; border-collapse:collapse; margin-top:24px; font-size:14px; border:1px solid #ccc; }
+.lig-know-table tr { display:table-row; }
+.lig-know-table th { display:table-cell; width:25%; background:#f5f5f5; padding:20px; vertical-align:top; font-weight:bold; border:1px solid #ccc!important; text-align:left; box-sizing:border-box; }
+.lig-know-table td { display:table-cell; padding:20px; vertical-align:top; border:1px solid #ccc!important; box-sizing:border-box; }
+.lig-know-inner { display:flex; gap:16px; align-items:flex-start; }
+.lig-know-thumb img { width:160px; height:100px; object-fit:cover; display:block; }
+.lig-know-video-wrap { position:relative; width:160px; flex-shrink:0; }
+.lig-know-video-wrap img { width:160px; height:100px; object-fit:cover; display:block; }
+.lig-know-play { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:44px; height:44px; background:rgba(0,0,0,0.7); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.lig-know-play-arrow { width:0; height:0; border-top:9px solid transparent; border-bottom:9px solid transparent; border-left:16px solid white; margin-left:4px; }
+.lig-know-title { color:#1633FF; text-decoration:underline; font-weight:bold; line-height:1.6; }
+.lig-know-meta { margin:8px 0 0; color:#666; font-size:13px; }
+.lig-video-wrapper { position:relative; width:60%; padding-top:33.75%; margin:16px auto; }
+@media (max-width:768px) {
+  .lig-know-table tr { display:block; }
+  .lig-know-table th { display:block; width:100%; box-sizing:border-box; border:none!important; border-bottom:1px solid #ccc!important; padding:12px 16px; }
+  .lig-know-table td { display:block; width:100%; box-sizing:border-box; border:none!important; border-bottom:1px solid #ccc!important; padding:16px; }
+  .lig-know-inner { flex-direction:column; }
+  .lig-know-thumb img { width:100%; height:auto; }
+  .lig-know-video-wrap { width:100%; padding-top:56.25%; height:0; }
+  .lig-know-video-wrap img { position:absolute; top:0; left:0; width:100%; height:100%; }
+  .lig-video-wrapper { width:100%; padding-top:56.25%; }
+}
+
+/* ===== マイページ：スカウト導線を非表示 [1/2 CSS]（[2/2 JS] は head.js） ===== */
+/* ===== 1. 本文リスト＆サイドメニューから3項目を消す（:has()） ===== */
+#mp-page-top > ul > li:has(a[href*="/mypage/secure/scout-message/"]),
+#mp-page-top > ul > li:has(a[href*="/mypage/secure/notification/update"]),
+#mp-page-top > ul > li:has(a[href*="/mypage/secure/scout-block-client/"]),
+#mp-side-menu > li:has(> a[href*="/mypage/secure/scout-message/"]),
+#mp-side-menu > li:has(> a[href*="/mypage/secure/notification/update"]),
+#mp-side-menu > li:has(> a[href*="/mypage/secure/scout-block-client/"]) {
+  display: none !important;
+}
+
+/* JSフォールバックで付与するクラス（:has()非対応ブラウザ用） */
+.js-hide-scout-item { display: none !important; }

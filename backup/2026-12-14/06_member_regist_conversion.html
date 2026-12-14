@@ -1,0 +1,59 @@
+<script async>
+ytag({
+  "type": "yss_conversion",
+  "config": {
+    "yahoo_conversion_id": "1001265750",
+    "yahoo_conversion_label": "cexyCOanzqwaENWkuv8o",
+    "yahoo_conversion_value": "0"
+  }
+});
+</script>
+
+<script async>
+ytag({
+  "type": "yss_conversion",
+  "config": {
+    "yahoo_conversion_id": "1001265750",
+    "yahoo_conversion_label": "HAg_CPeBy6waENWkuv8o",
+    "yahoo_conversion_value": "0"
+  }
+});
+</script>
+
+<span id="a8sales"></span>
+<script src="//statics.a8.net/a8sales/a8sales.js"></script>
+<script>
+var member_no = document.getElementById("gc_member_member_no").value;
+a8sales({
+  "pid": "s00000027020001",
+  "order_number": member_no,
+  "currency": "JPY",
+  "items": [
+    {
+      "code": "a8",
+      "price": 1,
+      "quantity": 1
+    }
+  ],
+  "total_price": 1
+});
+
+// もしもアフィリエイトのタグを動的に生成
+var msmScript = document.createElement('script');
+msmScript.src = "https://r.moshimo.com/af/r/result.js?p_id=6315&pc_id=17800&m_v=" + member_no;
+msmScript.id = "msmaf";
+document.body.appendChild(msmScript);
+
+// noscript用の画像タグも動的に生成
+var msmNoscript = document.createElement('noscript');
+var msmImg = document.createElement('img');
+msmImg.src = "https://r.moshimo.com/af/r/result?p_id=6315&pc_id=17800&m_v=" + member_no;
+msmImg.width = "1";
+msmImg.height = "1";
+msmImg.alt = "";
+msmNoscript.appendChild(msmImg);
+document.body.appendChild(msmNoscript);
+</script>
+
+<style>#a8sales{position:absolute;width:0;height:0;overflow:hidden}.lc-h,.lc-h *,.lc-w{text-align:left!important}.lc-w,.lc-k{margin-left:0!important;margin-right:auto!important;justify-content:flex-start!important}.lc-k{text-align:center!important}.lc{margin:32px 0 40px}.lc-l{font-size:15px;line-height:1.9;margin:16px 0 0}.lc-s{display:inline-block}.lc-t{font-size:18px;font-weight:700;margin:0 0 16px}.lc-b{display:flex;flex-wrap:wrap;gap:20px}.lc-b a{flex:0 1 320px;display:flex!important;align-items:center;justify-content:center;text-align:center!important;text-decoration:none!important;min-height:72px;padding:14px 12px!important;border-radius:8px!important;font-size:16px!important;font-weight:700!important;border:2px solid #1633FF!important;background:#fff!important;color:#1633FF!important}.lc-b .x{background:#1633FF!important;color:#fff!important}</style>
+<script>!function(){function e(e,t,n){var a=document.createElement(e);return t&&(a.className=t),n&&(a.textContent=n),a}function t(t,n){return[].filter.call(document.querySelectorAll(t),function(e){return e.textContent.indexOf(n)>-1})}function n(t,n,a){var o=e("a",t,n);return o.href=a,o.target="_blank",o}function a(){if(!document.querySelector(".lc")){var a=t("h1,h2,h3,h4,p,div,span","会員登録ありがとうございました").pop();if(a){a.textContent="ご登録いただきありがとうございます。",a.classList.add("lc-h");var o=e("p","lc-l","あなたに合った求人のご紹介や、今後のキャリアについてのご相談を承っています。");o.appendChild(e("br")),o.appendChild(document.createTextNode("まずはキャリア面談で、あなたの希望や経験をお聞かせください。"));var c=e("section","lc");var h=e("p","lc-t","▼キャリア面談(オンライン・約30分)");h.appendChild(e("span","lc-s","申し込みリンク")),c.appendChild(h);var k=t("a,button","トップページへ戻る")[0];if(k){k.classList.add("lc-k");for(var p=k.parentNode;p&&p!==document.body&&!p.contains(a);p=p.parentNode)p.classList.add("lc-w")}var r=e("div","lc-b");r.appendChild(n("x","クリエイティブ経験者の方はこちら","https://b-book.run/@renew_career_interview_29ea23")),r.appendChild(n("","未経験の方はこちら","https://b-book.run/@ligagent-2026_fcf56b_f20416_80fc98")),c.appendChild(r),a.parentNode.insertBefore(c,a.nextSibling),a.parentNode.insertBefore(o,c),c.addEventListener("click",function(e){var t=e.target.closest("a");t&&(window.dataLayer=window.dataLayer||[]).push({event:"interview_link_click",interview_type:"x"===t.className?"experienced":"beginner"})})}}}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",a):a()}();</script>

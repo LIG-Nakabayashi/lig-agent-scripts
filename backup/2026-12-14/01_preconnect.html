@@ -1,0 +1,197 @@
+<!--求人詳細画面の文字サイズ変更-->
+<style>
+.mod-jobDetailBox__iconBox .title { font-size:1.3em!important; font-weight:bold!important; }
+.mod-jobDetailBox__iconBox .copy { font-weight:normal!important; font-size:inherit!important; }
+.lig-know-table { width:100%; border-collapse:collapse; margin-top:24px; font-size:14px; border:1px solid #ccc; }
+.lig-know-table tr { display:table-row; }
+.lig-know-table th { display:table-cell; width:25%; background:#f5f5f5; padding:20px; vertical-align:top; font-weight:bold; border:1px solid #ccc!important; text-align:left; box-sizing:border-box; }
+.lig-know-table td { display:table-cell; padding:20px; vertical-align:top; border:1px solid #ccc!important; box-sizing:border-box; }
+.lig-know-inner { display:flex; gap:16px; align-items:flex-start; }
+.lig-know-thumb img { width:160px; height:100px; object-fit:cover; display:block; }
+.lig-know-video-wrap { position:relative; width:160px; flex-shrink:0; }
+.lig-know-video-wrap img { width:160px; height:100px; object-fit:cover; display:block; }
+.lig-know-play { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:44px; height:44px; background:rgba(0,0,0,0.7); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.lig-know-play-arrow { width:0; height:0; border-top:9px solid transparent; border-bottom:9px solid transparent; border-left:16px solid white; margin-left:4px; }
+.lig-know-title { color:#1633FF; text-decoration:underline; font-weight:bold; line-height:1.6; }
+.lig-know-meta { margin:8px 0 0; color:#666; font-size:13px; }
+.lig-video-wrapper { position:relative; width:60%; padding-top:33.75%; margin:16px auto; }
+@media (max-width:768px) {
+  .lig-know-table tr { display:block; }
+  .lig-know-table th { display:block; width:100%; box-sizing:border-box; border:none!important; border-bottom:1px solid #ccc!important; padding:12px 16px; }
+  .lig-know-table td { display:block; width:100%; box-sizing:border-box; border:none!important; border-bottom:1px solid #ccc!important; padding:16px; }
+  .lig-know-inner { flex-direction:column; }
+  .lig-know-thumb img { width:100%; height:auto; }
+  .lig-know-video-wrap { width:100%; padding-top:56.25%; height:0; }
+  .lig-know-video-wrap img { position:absolute; top:0; left:0; width:100%; height:100%; }
+  .lig-video-wrapper { width:100%; padding-top:56.25%; }
+}
+</style>
+
+<!-- 求人詳細「企業情報」→「求人取扱企業」 -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.detail_table h2').forEach(h2 => {
+    if (h2.textContent.replace(/\s+/g, '') === '企業情報') h2.textContent = '求人取扱企業';
+  });
+});
+</script>
+
+<!-- 会員登録時のみ「利用規約」を追加 -->
+<script>
+(function () {
+  function run() {
+    if (!location.pathname.startsWith('/member/register')) return;
+    var p = document.querySelector('.form-privacyLink.profile-rule');
+    if (p) {
+      p.classList.remove('profile-rule'); p.classList.add('apply-rule');
+      p.innerHTML = '<span class="privacyLink"><a id="policy2" href="https://liginc.co.jp/privacy" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>、<a id="policy" href="/policy?policy_no=1" target="_blank" rel="noopener noreferrer">利用規約</a>についての内容をご確認のうえ、「プライバシーポリシー、利用規約に同意する」にチェックを入れてください。</span>';
+    }
+    var l = document.querySelector('label[for="profile-pol_chk"]');
+    if (l) l.textContent = 'プライバシーポリシー、利用規約に同意する';
+    var r = document.getElementById('profile-pol_required');
+    if (r) r.textContent = '会員登録をするにはプライバシーポリシー、利用規約への同意が必須です。';
+    var pl = document.getElementById('policy');
+    if (pl) pl.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); window.open(this.href, '_blank', 'noopener'); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
+
+<!-- 会員登録画面で step_bar_box の直後に画像を表示 -->
+<script>
+(function () {
+  if (location.origin + location.pathname !== 'https://re-new.liginc.co.jp/member/register') return;
+  var IMG_SRC = 'https://re-new.liginc.co.jp/systemdata/data/pict/2026-06-01_fe5c22de042cee7e1cefaee818eb7858.png?public=1&v=1780280225';
+  function insert() {
+    var s = document.getElementById('step_bar_box');
+    if (!s) return false;
+    if (document.getElementById('step_bar_box_after_img')) return true;
+    var img = document.createElement('img');
+    img.id = 'step_bar_box_after_img';
+    img.src = IMG_SRC; img.alt = '';
+    img.style.display = 'block';
+    img.style.width = window.innerWidth <= 768 ? '100%' : '60%';
+    img.style.height = 'auto';
+    img.style.margin = '20px auto';
+    s.insertAdjacentElement('afterend', img);
+    return true;
+  }
+  if (insert()) return;
+  var start = Date.now();
+  var timer = setInterval(function () {
+    if (insert() || Date.now() - start > 5000) clearInterval(timer);
+  }, 100);
+})();
+</script>
+
+<!-- 特定求人に動画・「会社を知る」テーブルを追加 -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // 求人ごとの設定。article が無ければ動画のみ
+  const JOBS = {
+    '/kyujin/2616': {
+      videoId: 'YeY3XalQyDg',
+      videoTitle: '【1日密着】選ばれ続けるデザイナーになるために｜グラフィックもWebも企画も、すべてを武器にできるキューの成長環境とは',
+      person: '佐々木 織月さん',
+      dept: '株式会社キュー デザイナー',
+      article: {
+        url: 'https://liginc.co.jp/679039',
+        title: '選ばれ続けるデザイナーになる。グラフィックもWebも企画も、すべてを武器にできるキューの成長環境とは。',
+        thumb: 'https://liginc.co.jp/wp-content/uploads/2026/03/ec_260316_m.jpg',
+      },
+    },
+    '/kyujin/2171': {
+      videoId: 'GW6VB8pAM6w',
+      videoTitle: '動画を見る',
+      person: '',
+      dept: '',
+      article: null,
+    },
+  };
+
+  const key = Object.keys(JOBS).find(k => location.pathname.includes(k));
+  if (!key) return;
+  const C = JOBS[key];
+  const meta = (C.person || C.dept) ? `<p class="lig-know-meta">${C.person}<br>${C.dept}</p>` : '';
+
+  // ① excerptBox を非表示にして YouTube 埋め込み
+  const ex = document.querySelector('.mod-jobDetailBox__excerptBox, .mod-excerptBox, .excerptBox-primary');
+  if (ex) {
+    ex.style.display = 'none';
+    ex.insertAdjacentHTML('afterend', `
+      <div class="lig-video-wrapper">
+        <iframe src="https://www.youtube.com/embed/${C.videoId}"
+          style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+    `);
+  }
+
+  // ② 「会社を知る」テーブル
+  const detailTable = document.querySelector('.detail_table');
+  if (detailTable) {
+    const articleRow = C.article ? `
+      <tr>
+        <th>記事で見る</th>
+        <td>
+          <div class="lig-know-inner">
+            <a href="${C.article.url}" target="_blank" rel="noopener" class="lig-know-thumb"><img src="${C.article.thumb}"></a>
+            <div>
+              <a href="${C.article.url}" target="_blank" rel="noopener" class="lig-know-title">${C.article.title}</a>
+              ${meta}
+            </div>
+          </div>
+        </td>
+      </tr>` : '';
+
+    detailTable.insertAdjacentHTML('afterend', `
+      <div>
+        <h2 style="font-size:18px;font-weight:bold;border-left:4px solid #1633FF;padding-left:10px;margin:32px 0 16px;">会社を知る</h2>
+        <table class="lig-know-table">
+          ${articleRow}
+          <tr>
+            <th>動画で見る</th>
+            <td>
+              <div class="lig-know-inner">
+                <div class="lig-know-video-wrap">
+                  <a href="https://youtu.be/${C.videoId}" target="_blank" rel="noopener">
+                    <img src="https://img.youtube.com/vi/${C.videoId}/mqdefault.jpg">
+                    <div class="lig-know-play"><div class="lig-know-play-arrow"></div></div>
+                  </a>
+                </div>
+                <div>
+                  <a href="https://youtu.be/${C.videoId}" target="_blank" rel="noopener" class="lig-know-title">${C.videoTitle}</a>
+                  ${meta}
+                </div>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+    `);
+  }
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/gh/LIG-Nakabayashi/lig-agent-scripts@main/job-dd.js"></script>
+
+
+<!--
+  LIG Agent マイページ｜スカウト導線 非表示 [1/2 CSS]
+  貼り先: 外部ファイル(JS,CSS)の事前読み込みタグ（全画面の</title>の直後）
+-->
+<style>
+/* ===== 1. 本文リスト＆サイドメニューから3項目を消す（:has()） ===== */
+#mp-page-top > ul > li:has(a[href*="/mypage/secure/scout-message/"]),
+#mp-page-top > ul > li:has(a[href*="/mypage/secure/notification/update"]),
+#mp-page-top > ul > li:has(a[href*="/mypage/secure/scout-block-client/"]),
+#mp-side-menu > li:has(> a[href*="/mypage/secure/scout-message/"]),
+#mp-side-menu > li:has(> a[href*="/mypage/secure/notification/update"]),
+#mp-side-menu > li:has(> a[href*="/mypage/secure/scout-block-client/"]) {
+  display: none !important;
+}
+
+/* JSフォールバックで付与するクラス（:has()非対応ブラウザ用） */
+.js-hide-scout-item { display: none !important; }
+</style>

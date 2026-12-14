@@ -1,0 +1,34 @@
+<span id="a8sales"></span>
+<script src="//statics.a8.net/a8sales/a8sales.js"></script>
+<script>
+var member_no = document.getElementById("login_user_id").value;
+a8sales({
+  "pid": "s00000027020001",
+  "order_number": member_no,
+  "currency": "JPY",
+  "items": [
+    {
+      "code": "a8",
+      "price": 1,
+      "quantity": 1
+    }
+  ],
+  "total_price": 1
+});
+
+// もしもアフィリエイトのタグを動的に生成
+var msmScript = document.createElement('script');
+msmScript.src = "https://r.moshimo.com/af/r/result.js?p_id=6315&pc_id=17800&m_v=" + member_no;
+msmScript.id = "msmaf";
+document.body.appendChild(msmScript);
+
+// noscript用の画像タグも動的に生成
+var msmNoscript = document.createElement('noscript');
+var msmImg = document.createElement('img');
+msmImg.src = "https://r.moshimo.com/af/r/result?p_id=6315&pc_id=17800&m_v=" + member_no;
+msmImg.width = "1";
+msmImg.height = "1";
+msmImg.alt = "";
+msmNoscript.appendChild(msmImg);
+document.body.appendChild(msmNoscript);
+</script>

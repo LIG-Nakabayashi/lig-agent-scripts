@@ -1,0 +1,58 @@
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NWR4RLBS');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PSHJDH');</script>
+<!-- End Google Tag Manager -->
+
+<script src="https://r.moshimo.com/af/r/maftag.js"></script>
+<script>
+  mafcross(['liginc.co.jp','re-new.liginc.co.jp'])
+</script>
+
+<meta name="google-site-verification" content="XFplRwEMHzuHaJboJ67DlQank_lIvIuOf-dbNRCV534" />
+
+
+<!-- ①非公開求人CTA（TOP・求人特集の前） -->
+<style>.lg-hidden-cta{max-width:1000px;margin:48px auto 56px;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:56px;color:#222}.lg-hidden-cta__text{text-align:center;line-height:1.9}.lg-hidden-cta__ttl{font-size:18px;font-weight:700;margin:0 0 14px}.lg-hidden-cta__body{font-size:14px;margin:0}.lg-hidden-cta__btnwrap{text-align:center;flex-shrink:0}.lg-hidden-cta__note{font-size:13px;margin:0 0 10px}.lg-hidden-cta__note:before{content:"＼ "}.lg-hidden-cta__note:after{content:" ／"}.lg-hidden-cta__btn{display:inline-block;background:#1633FF;color:#fff;font-size:15px;font-weight:700;text-decoration:none;padding:16px 36px;border-radius:14px;min-width:230px;transition:opacity .2s}.lg-hidden-cta__btn:hover{opacity:.85;color:#fff}.lg-hidden-cta__btn:focus-visible{outline:3px solid #1633FF;outline-offset:3px}@media (max-width:767px){.lg-hidden-cta{flex-direction:column;gap:24px;margin-bottom:40px}.lg-hidden-cta__ttl{font-size:16px}.lg-hidden-cta__body{font-size:13px}.lg-hidden-cta__btn{width:100%;box-sizing:border-box}}</style>
+<script>!function(){function e(e,t,n){var d=document.createElement(e);return t&&(d.className=t),n&&(d.textContent=n),d}function t(){if("/"===location.pathname||""===location.pathname){var t=document.querySelector('input[name="login_user_id"],#login_user_id');if(!(t&&""!==t.value&&"0"!==t.value||document.querySelector('.member:not(.hide) a[href*="/mypage/logout"]')||document.querySelector(".lg-hidden-cta"))){var n=[].filter.call(document.querySelectorAll("h2"),function(e){return"求人特集"===e.textContent.replace(/\s/g,"")})[0];if(n){var d=n.closest("section")||n.parentElement,a=e("section","lg-hidden-cta"),i=e("div","lg-hidden-cta__text");i.appendChild(e("p","lg-hidden-cta__ttl","非公開求人多数"));var o=e("p","lg-hidden-cta__body");["Webに掲載しているのは、求人全体のごく一部。","会員登録いただくと、サイトには載せていない","非公開求人をご紹介できます"].forEach(function(t,n){n&&o.appendChild(e("br")),o.appendChild(document.createTextNode(t))}),i.appendChild(o);var r=e("div","lg-hidden-cta__btnwrap");r.appendChild(e("p","lg-hidden-cta__note","簡単1分で完了"));var l=e("a","lg-hidden-cta__btn","LIG Agentに登録する（無料）");l.href="/member/register",r.appendChild(l),a.appendChild(i),a.appendChild(r),d.parentNode.insertBefore(a,d)}}}}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",t):t()}();</script>
+
+<!-- ②注目求人をデザイナー系でランダム表示（TOP） -->
+<script>!function(){var t={path:"/zenkoku/MB1",pages:5,fetchPages:2,count:8,jobFilter:/デザイナー|アートディレクター/,salaryMax:30};function e(t,e,n){var r=document.createElement(t);return e&&(r.className=e),null!=n&&(r.textContent=n),r}function n(t){for(var e=t.length-1;e>0;e--){var n=Math.floor(Math.random()*(e+1)),r=t[e];t[e]=t[n],t[n]=r}return t}function r(e){var n=(new DOMParser).parseFromString(e,"text/html"),r=[];return n.querySelectorAll(".mod-jobResultBox").forEach(function(e){var n=e.querySelector(".mod-h1 a");if(n){var o={href:n.getAttribute("href"),company:"",job:"",salary:"",pic:e.querySelector(".job-photo picture")},a=e.querySelector(".job-excerpt a");a&&(o.company=a.textContent.trim()),e.querySelectorAll(".mod-table2 tr").forEach(function(t){var e=t.querySelector("th"),n=t.querySelector("td");if(e&&n){var r=e.textContent.trim(),a=n.textContent.trim();"職種"===r?o.job=a:"給与"===r&&(o.salary=a)}}),t.jobFilter&&!t.jobFilter.test(o.job)||r.push(o)}}),r}var o=null;function a(){var n=document.querySelector("#hot-job .widget-inner");if(n&&o&&!n.getAttribute("data-lg-random")){for(;n.firstChild;)n.removeChild(n.firstChild);o.forEach(function(r){n.appendChild(function(n){var r=e("div","widget-data"),o=e("div","mod-jobResultBox"),a=e("div","mod-jobResultBox__body"),i=e("a");i.href=n.href;var c=e("span","img");n.pic&&c.appendChild(document.importNode(n.pic,!0)),i.appendChild(c),i.appendChild(e("p","description",n.company)),i.appendChild(e("p","description",n.job));var l=n.salary.split("\n")[0];return l.length>t.salaryMax&&(l=l.slice(0,t.salaryMax)+"..."),i.appendChild(e("p","description",l)),a.appendChild(i),o.appendChild(a),r.appendChild(o),r}(r))}),n.setAttribute("data-lg-random","1")}}function i(){Promise.all(function(){for(var e=[],r=1;r<=t.pages;r++)e.push(r);return n(e).slice(0,t.fetchPages)}().map(function(e){return fetch(t.path+"?page="+e,{credentials:"same-origin"}).then(function(t){return t.text()}).then(r).catch(function(){return[]})})).then(function(e){var r={},i=[];[].concat.apply([],e).forEach(function(t){r[t.href]||(r[t.href]=1,i.push(t))});var c=n(i).slice(0,t.count);c.length<t.count||(o=c,a())})}function c(){if("/"===location.pathname||""===location.pathname){var t=document.getElementById("hot-job");if(t){i(),new MutationObserver(function(){a()}).observe(t,{childList:!0,subtree:!0});var e=Date.now(),n=setInterval(function(){a(),Date.now()-e>15e3&&clearInterval(n)},500)}}}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",c):c()}();</script>
+
+<!-- ③検索結果ページ：検索条件をタイトル下に表示 -->
+<style>.lg-cond{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 20px;padding:14px 16px;background:#f5f6fa;border-radius:8px;font-size:13px}.lg-cond__ttl{font-weight:700;color:#333;margin-right:4px}.lg-cond__item{display:inline-block;background:#fff;border:1px solid #d6d9e3;border-radius:99px;padding:5px 12px;color:#333;line-height:1.4}.lg-cond__none{color:#777}.lg-cond__chg{margin-left:auto;color:#1633FF;font-weight:700;text-decoration:none;white-space:nowrap}.lg-cond__chg:hover{text-decoration:underline}@media(max-width:767px){.lg-cond{padding:12px;font-size:12px}.lg-cond__chg{margin-left:0;width:100%;text-align:right}}</style>
+<script>!function(){function e(e,n,t){var d=document.createElement(e);return n&&(d.className=n),null!=t&&(d.textContent=t),d}function n(){if("search-result"===document.body.id){var n=document.querySelector(".resultTitle");if(n&&!document.querySelector(".lg-cond")){var t=[];document.querySelectorAll(".header-search-item li").forEach(function(e){var n=e.textContent.replace(/\s+/g," ").trim();n&&t.push(n)});var d=e("div","lg-cond");d.appendChild(e("span","lg-cond__ttl","検索条件")),t.length?t.forEach(function(n){d.appendChild(e("span","lg-cond__item",n))}):d.appendChild(e("span","lg-cond__none","指定なし（すべての求人）"));var o=e("a","lg-cond__chg","検索条件を変更");o.href="/kyujin/search-detail",o.addEventListener("click",function(e){var n=document.forms.form;n&&(e.preventDefault(),n.submit())}),d.appendChild(o),n.parentNode.insertBefore(d,n.nextSibling)}}}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",n):n()}();</script>
+
+<!-- マーブル求人 -->
+<script>
+(function(){
+var L=['正社員','※入社後は契約社員として雇用し、6ヶ月を目途に面談を実施のうえ、会社とご本人双方の合意により正社員へ登用します。'];
+var IDS={'4515':1,'2171':1};
+function run(){
+var m=location.pathname.match(/\/kyujin\/(\d+)/);
+if(!m||!IDS[m[1]])return;
+var c=document.querySelectorAll('th,dt');
+for(var i=0;i<c.length;i++){
+if(c[i].textContent.replace(/\s/g,'')!=='雇用形態')continue;
+var v=c[i].nextElementSibling;
+if(!v||!/契約社員|正社員/.test(v.textContent)||v.textContent.indexOf(L[1])>=0)continue;
+v.textContent=L[0];
+for(var j=1;j<L.length;j++){
+v.appendChild(document.createElement('br'));
+v.appendChild(document.createTextNode(L[j]));
+}
+}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
