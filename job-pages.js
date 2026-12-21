@@ -1,5 +1,5 @@
 /* LIG Agent portal - job list / job detail enhancements
- * 1) list cards: annual salary badge   2) detail: internal link block
+ * 1) list cards: annual salary badge (replaces the 給与 row when the salary can be read)   2) detail: internal link block
  * 3) detail: related job cards - image alt with company name
  * DOM is built with createElement only (no innerHTML) to stay WAF-safe.
  */
@@ -94,6 +94,11 @@
       var b = el('div', 'lig-sal');
       b.appendChild(el('span', 'lig-sal__l', '想定年収'));
       b.appendChild(el('span', 'lig-sal__v', salaryLabel(s)));
+      /* the badge replaces the long 給与 row, so the salary is shown once per card */
+      var ths = tbl.querySelectorAll('th');
+      for (var j = 0; j < ths.length; j++) {
+        if (ths[j].textContent.trim() === '給与') ths[j].parentElement.style.display = 'none';
+      }
       var anchor = c.querySelector('.job-excerpt-wrap');
       if (anchor) anchor.parentElement.insertBefore(b, anchor.nextSibling);
       else tbl.parentElement.insertBefore(b, tbl);
