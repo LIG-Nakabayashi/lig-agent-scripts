@@ -69,8 +69,13 @@
     if (hi == null || hi < lo || hi > 9999) return null;
     return { lo: Math.round(lo), hi: hi == null ? null : Math.round(hi) };
   }
+  function yen(v) {
+    var n = parseFloat(String(v).replace(/[,\s円]/g, ''));
+    return isNaN(n) ? NaN : n;
+  }
   function salaryLabel(s) {
     var f = function (v) { return v.toLocaleString('ja-JP'); };
+    if (s.exact) return f(s.lo) + '万円';
     return s.hi && s.hi !== s.lo ? f(s.lo) + '万〜' + f(s.hi) + '万円' : f(s.lo) + '万円〜';
   }
 
@@ -89,7 +94,26 @@
       if (c.querySelector('.lig-sal')) continue;
       var tbl = c.querySelector('table.mod-table2');
       if (!tbl) continue;
-      var s = parseSalary(rowText(tbl, '給与'));
+      /* 1st choice: the structured fields synced from PORTERS (年収下限 / 年収上限 / 給与形態).
+         Their raw rows are always hidden; the badge is built from them when the unit is 年収.
+         Text parsing of 給与 is only a fallback for jobs whose structured fields are still empty. */
+      var unit = '', lo = NaN, hi = NaN, rowsS = tbl.querySelectorAll('tr');
+      for (var r = 0; r < rowsS.length; r++) {
+        var thS = rowsS[r].querySelector('th'), tdS = rowsS[r].querySelector('td');
+        if (!thS || !tdS) continue;
+        var key = thS.textContent.trim(), val = tdS.textContent.trim();
+        if (key === '年収下限') { lo = yen(val); rowsS[r].style.display = 'none'; }
+        else if (key === '年収上限') { hi = yen(val); rowsS[r].style.display = 'none'; }
+        else if (key === '給与形態') { unit = val; rowsS[r].style.display = 'none'; }
+      }
+      var s = null;
+      if (unit) {
+        if (unit === '年収' && lo >= 1500000 && lo <= 50000000) {
+          s = { lo: Math.round(lo / 10000), hi: hi >= lo && hi <= 99990000 ? Math.round(hi / 10000) : null, exact: hi === lo };
+        }
+      } else {
+        s = parseSalary(rowText(tbl, '給与'));
+      }
       if (!s) continue;
       var b = el('div', 'lig-sal');
       b.appendChild(el('span', 'lig-sal__l', '想定年収'));
