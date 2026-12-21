@@ -1,0 +1,89 @@
+<!--
+  LIG Agent 記事テンプレ：企業インタビュー
+  使い方：jobMAKER 管理画面 > 記事ページ設定・編集 > 本文を「HTML入力」に切り替えて、この中身を貼る。
+  ・記事タイトルはページ側で h2 になるので、本文の見出しは h3（大）→ h4（中）→ h5（小）で書く。
+  ・目次は <nav class="lig-art__toc"></nav> を空で置けば、h3 と h4 から自動で作られる。
+  ・「テキスト入力」に切り替えて保存すると class が消えることがあるので、編集は「HTML入力」のままで行う。
+  ・画像は管理画面の「画像のアップロード」に上げて、その URL を src に入れる。
+-->
+<div class="lig-art">
+
+<p class="lig-art__lead">リード文。どんな企業で、この記事で何が分かるかを2〜3文で書く。</p>
+
+<div class="lig-art__box lig-art__box--point">
+  <p class="lig-art__box-ttl">こんな方におすすめ</p>
+  <ul class="lig-art__check">
+    <li>想定読者その1</li>
+    <li>想定読者その2</li>
+    <li>想定読者その3</li>
+  </ul>
+</div>
+
+<div class="lig-art__profile lig-art__profile--company">
+  <div class="lig-art__profile-img"><img src="/systemdata/free-content/2026-12-10_b0453a5ee9ea39311ef0c93ade3556b1.png?public=1" alt="企業名のロゴ"></div>
+  <div class="lig-art__profile-body">
+    <p class="lig-art__profile-label">企業情報</p>
+    <p class="lig-art__profile-name">企業名</p>
+    <p class="lig-art__profile-text">事業内容・所在地・従業員数などを2〜3行で書く。</p>
+  </div>
+</div>
+
+<nav class="lig-art__toc"></nav>
+
+<h3>どんな会社か</h3>
+<p>本文。</p>
+<figure>
+  <img src="/systemdata/free-content/2026-12-10_b0453a5ee9ea39311ef0c93ade3556b1.png?public=1" alt="画像の説明" width="800" height="450" loading="lazy">
+  <figcaption>画像のキャプション</figcaption>
+</figure>
+
+<h3>インタビュー</h3>
+<h4>事業と組織について</h4>
+<p class="lig-art__q">質問を書く。</p>
+<p>回答の本文。</p>
+<p class="lig-art__q">質問を書く。</p>
+<p>回答の本文。</p>
+
+<h4>働き方と求める人物像</h4>
+<p class="lig-art__q">質問を書く。</p>
+<p>回答の本文。</p>
+
+<div class="lig-art__talk">
+  <div class="lig-art__talk-who"><img src="/systemdata/free-content/2026-12-10_b0453a5ee9ea39311ef0c93ade3556b1.png?public=1" alt="">名前</div>
+  <div class="lig-art__talk-body"><p>筆者やキャリアデザイナーの所感を入れる。</p></div>
+</div>
+
+<h3>募集中の職種</h3>
+<div class="lig-art__table-wrap">
+  <table>
+    <tbody>
+      <tr><th>職種</th><td>職種名</td></tr>
+      <tr><th>勤務地</th><td>勤務地</td></tr>
+      <tr><th>働き方</th><td>リモート可否など</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="lig-art__btn-row"><a class="lig-art__btn lig-art__btn--line" href="/zenkoku/search-result">この企業の求人を見る</a></p>
+
+<h3>さいごに</h3>
+<p>まとめの本文。</p>
+
+<div class="lig-art__cta">
+  <p class="lig-art__cta-ttl">クリエイターの転職なら、制作現場を知る LIG Agent へ</p>
+  <p class="lig-art__cta-text">キャリア相談からポートフォリオ添削、求人紹介、面接対策まで無料でサポートします。</p>
+  <div class="lig-art__cta-btns">
+    <a class="lig-art__btn" href="/member/register">無料でキャリア相談する</a>
+    <a class="lig-art__btn lig-art__btn--sub" href="/zenkoku/search-result">求人一覧を見る</a>
+  </div>
+</div>
+
+<div class="lig-art__author">
+  <img src="/systemdata/free-content/2026-12-10_b0453a5ee9ea39311ef0c93ade3556b1.png?public=1" alt="執筆者の名前">
+  <div class="lig-art__author-body">
+    <p class="lig-art__author-label">この記事を書いた人</p>
+    <p class="lig-art__author-name">執筆者の名前</p>
+    <p class="lig-art__author-text">執筆者の肩書きと経歴を2〜3行で書く。</p>
+  </div>
+</div>
+
+</div>

@@ -1,0 +1,133 @@
+<!--
+  LIG Agent 記事テンプレ：部品一覧（全部入り）
+  使い方：jobMAKER 管理画面 > 記事ページ設定・編集 > 本文を「HTML入力」に切り替えて、この中身を貼る。
+  ・記事タイトルはページ側で h2 になるので、本文の見出しは h3（大）→ h4（中）→ h5（小）で書く。
+  ・目次は <nav class="lig-art__toc"></nav> を空で置けば、h3 と h4 から自動で作られる。
+  ・「テキスト入力」に切り替えて保存すると class が消えることがあるので、編集は「HTML入力」のままで行う。
+  ・画像は管理画面の「画像のアップロード」に上げて、その URL を src に入れる。
+-->
+<div class="lig-art">
+
+<p class="lig-art__lead">リード文。この記事で何が分かるかを2〜3文で書く。<span class="lig-art__mark">強調したい言葉</span>にはマーカーを引ける。</p>
+
+<div class="lig-art__box lig-art__box--point">
+  <p class="lig-art__box-ttl">こんな方におすすめ</p>
+  <ul class="lig-art__check">
+    <li>想定読者その1</li>
+    <li>想定読者その2</li>
+    <li>想定読者その3</li>
+  </ul>
+</div>
+
+<nav class="lig-art__toc"></nav>
+
+<h3>大見出し（h3）</h3>
+<p>本文。段落は p で囲む。<a href="/zenkoku/search-result">本文中のリンク</a>と<strong>太字</strong>はこう見える。</p>
+
+<figure>
+  <img src="/systemdata/free-content/2026-12-10_b0453a5ee9ea39311ef0c93ade3556b1.png?public=1" alt="画像の説明" width="800" height="450" loading="lazy">
+  <figcaption>画像のキャプション（出典や補足）</figcaption>
+</figure>
+
+<h4>中見出し（h4）</h4>
+<p>本文。</p>
+
+<h5>小見出し（h5）</h5>
+<p>本文。</p>
+
+<ul>
+  <li>ふつうの箇条書き</li>
+  <li>ふつうの箇条書き</li>
+</ul>
+
+<ol class="lig-art__steps">
+  <li><b>手順の見出し</b>手順の説明を書く。</li>
+  <li><b>手順の見出し</b>手順の説明を書く。</li>
+  <li><b>手順の見出し</b>手順の説明を書く。</li>
+</ol>
+
+<div class="lig-art__box">
+  <p class="lig-art__box-ttl">メモ</p>
+  <p>補足を入れる囲み。</p>
+</div>
+
+<div class="lig-art__box lig-art__box--caution">
+  <p class="lig-art__box-ttl">注意</p>
+  <p>注意点を入れる囲み。</p>
+</div>
+
+<div class="lig-art__table-wrap">
+  <table>
+    <thead><tr><th>項目</th><th>内容A</th><th>内容B</th></tr></thead>
+    <tbody>
+      <tr><th>行の見出し</th><td>セル</td><td>セル</td></tr>
+      <tr><th>行の見出し</th><td>セル</td><td>セル</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<blockquote>
+  <p>引用文。</p>
+  <cite>出典：引用元の名前</cite>
+</blockquote>
+
+<h3>インタビュー用の部品</h3>
+
+<div class="lig-art__profile">
+  <div class="lig-art__profile-img"><img src="/systemdata/free-content/2026-12-10_b0453a5ee9ea39311ef0c93ade3556b1.png?public=1" alt="お名前"></div>
+  <div class="lig-art__profile-body">
+    <p class="lig-art__profile-label">人物紹介</p>
+    <p class="lig-art__profile-name">お名前<small>肩書き・職種</small></p>
+    <p class="lig-art__profile-text">経歴を2〜3行で書く。</p>
+  </div>
+</div>
+
+<div class="lig-art__change">
+  <div class="lig-art__change-item">
+    <p class="lig-art__change-label">転職前</p>
+    <p class="lig-art__change-text">前職の業種・職種</p>
+  </div>
+  <div class="lig-art__change-arrow"></div>
+  <div class="lig-art__change-item lig-art__change-item--after">
+    <p class="lig-art__change-label">転職後</p>
+    <p class="lig-art__change-text">転職先の業種・職種</p>
+  </div>
+</div>
+
+<p class="lig-art__q">インタビュアーの質問を書く。</p>
+<p>回答の本文。</p>
+
+<div class="lig-art__talk">
+  <div class="lig-art__talk-who"><img src="/systemdata/free-content/2026-12-10_b0453a5ee9ea39311ef0c93ade3556b1.png?public=1" alt="">名前</div>
+  <div class="lig-art__talk-body"><p>担当キャリアデザイナーや筆者のコメントを入れる。</p></div>
+</div>
+
+<div class="lig-art__related">
+  <p class="lig-art__related-ttl">あわせて読みたい</p>
+  <ul>
+    <li><a href="/articles/">関連記事のタイトル</a></li>
+    <li><a href="/articles/">関連記事のタイトル</a></li>
+  </ul>
+</div>
+
+<p class="lig-art__btn-row"><a class="lig-art__btn lig-art__btn--line" href="/zenkoku/search-result">本文中に置くボタン</a></p>
+
+<div class="lig-art__cta">
+  <p class="lig-art__cta-ttl">クリエイターの転職なら、制作現場を知る LIG Agent へ</p>
+  <p class="lig-art__cta-text">キャリア相談からポートフォリオ添削、求人紹介、面接対策まで無料でサポートします。</p>
+  <div class="lig-art__cta-btns">
+    <a class="lig-art__btn" href="/member/register">無料でキャリア相談する</a>
+    <a class="lig-art__btn lig-art__btn--sub" href="/zenkoku/search-result">求人一覧を見る</a>
+  </div>
+</div>
+
+<div class="lig-art__author">
+  <img src="/systemdata/free-content/2026-12-10_b0453a5ee9ea39311ef0c93ade3556b1.png?public=1" alt="執筆者の名前">
+  <div class="lig-art__author-body">
+    <p class="lig-art__author-label">この記事を書いた人</p>
+    <p class="lig-art__author-name">執筆者の名前</p>
+    <p class="lig-art__author-text">執筆者の肩書きと経歴を2〜3行で書く。</p>
+  </div>
+</div>
+
+</div>

@@ -1,0 +1,91 @@
+<!--
+  LIG Agent 記事テンプレ：転職ノウハウ
+  使い方：jobMAKER 管理画面 > 記事ページ設定・編集 > 本文を「HTML入力」に切り替えて、この中身を貼る。
+  ・記事タイトルはページ側で h2 になるので、本文の見出しは h3（大）→ h4（中）→ h5（小）で書く。
+  ・目次は <nav class="lig-art__toc"></nav> を空で置けば、h3 と h4 から自動で作られる。
+  ・「テキスト入力」に切り替えて保存すると class が消えることがあるので、編集は「HTML入力」のままで行う。
+  ・画像は管理画面の「画像のアップロード」に上げて、その URL を src に入れる。
+-->
+<div class="lig-art">
+
+<p class="lig-art__lead">リード文。読者の悩みと、この記事で分かることを2〜3文で書く。</p>
+
+<div class="lig-art__box lig-art__box--point">
+  <p class="lig-art__box-ttl">この記事で分かること</p>
+  <ul class="lig-art__check">
+    <li>分かることその1</li>
+    <li>分かることその2</li>
+    <li>分かることその3</li>
+  </ul>
+</div>
+
+<nav class="lig-art__toc"></nav>
+
+<h3>大見出し（結論や定義）</h3>
+<p>本文。<span class="lig-art__mark">いちばん伝えたいこと</span>にはマーカーを引く。</p>
+
+<h4>中見出し</h4>
+<p>本文。</p>
+<div class="lig-art__table-wrap">
+  <table>
+    <thead><tr><th>項目</th><th>内容A</th><th>内容B</th></tr></thead>
+    <tbody>
+      <tr><th>行の見出し</th><td>セル</td><td>セル</td></tr>
+      <tr><th>行の見出し</th><td>セル</td><td>セル</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>大見出し（進め方）</h3>
+<ol class="lig-art__steps">
+  <li><b>手順の見出し</b>手順の説明を書く。</li>
+  <li><b>手順の見出し</b>手順の説明を書く。</li>
+  <li><b>手順の見出し</b>手順の説明を書く。</li>
+</ol>
+
+<div class="lig-art__box lig-art__box--caution">
+  <p class="lig-art__box-ttl">注意</p>
+  <p>つまずきやすい点を書く。</p>
+</div>
+
+<div class="lig-art__talk">
+  <div class="lig-art__talk-who"><img src="/systemdata/free-content/2026-12-10_b0453a5ee9ea39311ef0c93ade3556b1.png?public=1" alt="">キャリアデザイナー</div>
+  <div class="lig-art__talk-body"><p>現場目線のひとことを入れる。</p></div>
+</div>
+
+<h3>よくある質問</h3>
+<h5>Q. 質問を書く</h5>
+<p>回答の本文。</p>
+<h5>Q. 質問を書く</h5>
+<p>回答の本文。</p>
+
+<h3>まとめ</h3>
+<p>まとめの本文。</p>
+
+<div class="lig-art__related">
+  <p class="lig-art__related-ttl">あわせて読みたい</p>
+  <ul>
+    <li><a href="/articles/">関連記事のタイトル</a></li>
+    <li><a href="/articles/">関連記事のタイトル</a></li>
+  </ul>
+</div>
+
+<div class="lig-art__cta">
+  <p class="lig-art__cta-ttl">クリエイターの転職なら、制作現場を知る LIG Agent へ</p>
+  <p class="lig-art__cta-text">キャリア相談からポートフォリオ添削、求人紹介、面接対策まで無料でサポートします。</p>
+  <div class="lig-art__cta-btns">
+    <a class="lig-art__btn" href="/member/register">無料でキャリア相談する</a>
+    <a class="lig-art__btn lig-art__btn--sub" href="/zenkoku/search-result">求人一覧を見る</a>
+  </div>
+</div>
+
+<div class="lig-art__author">
+  <img src="/systemdata/free-content/2026-12-10_b0453a5ee9ea39311ef0c93ade3556b1.png?public=1" alt="執筆者の名前">
+  <div class="lig-art__author-body">
+    <p class="lig-art__author-label">この記事を書いた人</p>
+    <p class="lig-art__author-name">執筆者の名前</p>
+    <p class="lig-art__author-text">執筆者の肩書きと経歴を2〜3行で書く。</p>
+  </div>
+</div>
+
+</div>

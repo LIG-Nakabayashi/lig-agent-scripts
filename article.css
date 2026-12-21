@@ -1,0 +1,168 @@
+/*
+ * article.css
+ * 記事ページ（/articles/〜）本文用のスタイル。
+ * 本文全体を <div class="lig-art"> で囲んで使う。部品の一覧は templates/article-template.html を参照。
+ * 記事タイトルがページ側で h2 になるため、本文の見出しは h3（大）→ h4（中）→ h5（小）で書く。
+ */
+
+/* ---------- ページ側の枠（カテゴリラベル・タイトル） ---------- */
+.article-detail-box .article-header{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid #e3e3e3}
+.article-detail-box .category-label{background:#2d2dff;border-radius:2px;font-size:12px;padding:5px 12px;letter-spacing:.04em}
+.article-detail-box .article-title{font-size:30px;line-height:1.5;margin-top:10px;letter-spacing:.02em}
+
+/* ---------- 本文の基本 ---------- */
+.lig-art{color:#222;font-size:16px;line-height:1.9;letter-spacing:.03em;word-break:break-word;overflow-wrap:anywhere}
+.lig-art *,.lig-art *::before,.lig-art *::after{box-sizing:border-box}
+.lig-art p{font-size:16px;line-height:1.9;margin:0 0 1.5em}
+.lig-art a{color:#2d2dff;text-decoration:underline;text-underline-offset:3px}
+.lig-art a:hover{text-decoration:none}
+.lig-art strong,.lig-art b{font-weight:700}
+.lig-art img{max-width:100%;height:auto;vertical-align:bottom}
+.lig-art small{font-size:13px;color:#666}
+.lig-art hr{border:0;border-top:1px solid #e3e3e3;margin:48px 0}
+.lig-art__mark{background:linear-gradient(transparent 60%,#ffe94d 60%);font-weight:700}
+.lig-art__note{font-size:13px;color:#666;line-height:1.7}
+
+/* リード文 */
+.lig-art .lig-art__lead{font-size:17px;line-height:2;margin-bottom:2em}
+
+/* ---------- 見出し ---------- */
+.lig-art h3{font-size:24px;font-weight:700;line-height:1.5;margin:72px 0 28px;padding:14px 18px;background:#111;color:#fff;border-left:6px solid #2d2dff;scroll-margin-top:90px}
+.lig-art h4{font-size:20px;font-weight:700;line-height:1.5;margin:48px 0 20px;padding:0 0 10px;border-bottom:2px solid #111;scroll-margin-top:90px}
+.lig-art h5{font-size:17px;font-weight:700;line-height:1.6;margin:36px 0 14px;padding-left:12px;border-left:4px solid #2d2dff}
+.lig-art h3:first-child,.lig-art h4:first-child{margin-top:0}
+
+/* ---------- 目次 ---------- */
+.lig-art__toc{margin:40px 0;padding:24px 28px;background:#f5f5f7;border-top:3px solid #111}
+.lig-art__toc::before{content:"目次";display:block;font-weight:700;font-size:16px;margin-bottom:12px;letter-spacing:.1em}
+.lig-art__toc ol{margin:0;padding-left:1.4em;counter-reset:none}
+.lig-art__toc li{margin:6px 0;line-height:1.6;font-size:15px}
+.lig-art__toc ol ol{margin:4px 0 8px;padding-left:1.2em;list-style:disc}
+.lig-art__toc ol ol li{font-size:14px}
+.lig-art .lig-art__toc a{color:#222;text-decoration:none}
+.lig-art .lig-art__toc a:hover{color:#2d2dff;text-decoration:underline}
+
+/* ---------- リスト ---------- */
+.lig-art ul,.lig-art ol{margin:0 0 1.5em;padding-left:1.5em}
+.lig-art li{margin:.4em 0;line-height:1.8}
+.lig-art ul.lig-art__check{list-style:none;padding-left:0}
+.lig-art ul.lig-art__check>li{position:relative;padding-left:30px}
+.lig-art ul.lig-art__check>li::before{content:"";position:absolute;left:4px;top:.5em;width:14px;height:8px;border-left:3px solid #2d2dff;border-bottom:3px solid #2d2dff;transform:rotate(-45deg)}
+
+/* 手順（番号付きステップ） */
+.lig-art ol.lig-art__steps{list-style:none;padding-left:0;counter-reset:ligstep}
+.lig-art ol.lig-art__steps>li{position:relative;counter-increment:ligstep;margin:0 0 20px;padding:18px 20px 18px 72px;border:1px solid #e3e3e3;background:#fff}
+.lig-art ol.lig-art__steps>li::before{content:counter(ligstep);position:absolute;left:18px;top:16px;width:38px;height:38px;border-radius:50%;background:#2d2dff;color:#fff;font-weight:700;font-size:17px;line-height:38px;text-align:center}
+.lig-art ol.lig-art__steps>li>b:first-child,.lig-art ol.lig-art__steps>li>strong:first-child{display:block;font-size:17px;margin-bottom:4px}
+
+/* ---------- 画像 ---------- */
+.lig-art figure{margin:36px 0;text-align:center}
+.lig-art figure img{display:block;margin:0 auto}
+.lig-art figcaption{margin-top:10px;font-size:13px;color:#666;line-height:1.6}
+
+/* ---------- 囲みボックス ---------- */
+.lig-art__box{margin:36px 0;padding:24px 28px;background:#f5f5f7;border-left:4px solid #111}
+.lig-art__box--point{background:#f0f0ff;border-left-color:#2d2dff}
+.lig-art__box--caution{background:#fff6ec;border-left-color:#e07b00}
+.lig-art .lig-art__box-ttl{font-weight:700;font-size:16px;margin:0 0 10px}
+.lig-art__box--point .lig-art__box-ttl{color:#2d2dff}
+.lig-art__box--caution .lig-art__box-ttl{color:#b35f00}
+.lig-art__box>*:last-child{margin-bottom:0}
+
+/* ---------- 引用 ---------- */
+.lig-art blockquote{margin:36px 0;padding:20px 24px;border-left:4px solid #bbb;background:#fafafa;font-size:15px;color:#444}
+.lig-art blockquote p{font-size:15px;margin-bottom:.8em}
+.lig-art blockquote>*:last-child{margin-bottom:0}
+.lig-art blockquote cite{display:block;font-size:13px;color:#777;font-style:normal}
+
+/* ---------- 表 ---------- */
+.lig-art__table-wrap{margin:36px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lig-art table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.7}
+.lig-art th,.lig-art td{border:1px solid #d6d6d6;padding:12px 14px;text-align:left;vertical-align:top}
+.lig-art thead th{background:#111;color:#fff;font-weight:700;white-space:nowrap}
+.lig-art tbody th{background:#f5f5f7;font-weight:700;width:28%}
+
+/* ---------- インタビュー（質問と回答） ---------- */
+.lig-art .lig-art__q{font-weight:700;margin:2.4em 0 .8em;padding-left:2.2em;text-indent:-2.2em}
+.lig-art .lig-art__q::before{content:"\2015\2015";color:#2d2dff;margin-right:.4em;letter-spacing:-.1em}
+.lig-art__talk{display:flex;gap:16px;margin:0 0 1.6em;align-items:flex-start}
+.lig-art__talk-who{flex:0 0 72px;text-align:center;font-size:12px;line-height:1.4;color:#555}
+.lig-art__talk-who img{display:block;width:60px;height:60px;border-radius:50%;object-fit:cover;margin:0 auto 6px}
+.lig-art__talk-body{flex:1;min-width:0;padding:14px 18px;background:#f5f5f7;border-radius:4px}
+.lig-art__talk-body>*:last-child{margin-bottom:0}
+
+/* ---------- 人物・企業の紹介枠 ---------- */
+.lig-art__profile{display:flex;gap:24px;align-items:flex-start;margin:36px 0;padding:24px;border:1px solid #d6d6d6;background:#fff}
+.lig-art__profile-img{flex:0 0 120px}
+.lig-art__profile-img img{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover}
+.lig-art__profile--company .lig-art__profile-img img{border-radius:0;object-fit:contain}
+.lig-art__profile-body{flex:1;min-width:0}
+.lig-art .lig-art__profile-label{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#111;padding:2px 10px;margin:0 0 8px;letter-spacing:.06em}
+.lig-art .lig-art__profile-name{font-size:18px;font-weight:700;margin:0 0 6px;line-height:1.5}
+.lig-art .lig-art__profile-name small{margin-left:8px;font-weight:400}
+.lig-art .lig-art__profile-text{font-size:14px;line-height:1.8;margin:0}
+
+/* ---------- 転職前→転職後 ---------- */
+.lig-art__change{display:grid;grid-template-columns:1fr 32px 1fr;align-items:stretch;margin:36px 0}
+.lig-art__change-item{padding:18px 20px;border:1px solid #d6d6d6;background:#fff}
+.lig-art__change-item--after{border:2px solid #2d2dff}
+.lig-art .lig-art__change-label{font-size:12px;font-weight:700;letter-spacing:.1em;color:#777;margin:0 0 4px}
+.lig-art__change-item--after .lig-art__change-label{color:#2d2dff}
+.lig-art .lig-art__change-text{font-size:16px;font-weight:700;line-height:1.6;margin:0}
+.lig-art__change-arrow{position:relative}
+.lig-art__change-arrow::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-top:3px solid #2d2dff;border-right:3px solid #2d2dff;transform:translate(-70%,-50%) rotate(45deg)}
+
+/* ---------- 会員登録などの誘導 ---------- */
+.lig-art__cta{margin:56px 0;padding:36px 28px;background:#111;color:#fff;text-align:center}
+.lig-art .lig-art__cta-ttl{font-size:20px;font-weight:700;line-height:1.6;margin:0 0 10px;color:#fff}
+.lig-art .lig-art__cta-text{font-size:14px;line-height:1.8;margin:0 0 22px;color:#ddd}
+.lig-art__cta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.lig-art a.lig-art__btn{display:inline-block;min-width:260px;padding:16px 28px;background:#2d2dff;color:#fff;font-weight:700;font-size:16px;line-height:1.4;text-align:center;text-decoration:none;border:2px solid #2d2dff;transition:opacity .2s}
+.lig-art a.lig-art__btn:hover{opacity:.8;text-decoration:none}
+.lig-art a.lig-art__btn--sub{background:#fff;color:#111;border-color:#fff}
+.lig-art a.lig-art__btn--line{background:transparent;color:#2d2dff}
+.lig-art__btn-row{margin:32px 0;text-align:center}
+
+/* ---------- 関連リンク ---------- */
+.lig-art__related{margin:36px 0;padding:20px 24px;border:1px solid #d6d6d6}
+.lig-art .lig-art__related-ttl{font-weight:700;font-size:15px;margin:0 0 8px}
+.lig-art .lig-art__related ul{margin:0;padding-left:1.2em}
+.lig-art .lig-art__related li{font-size:15px}
+
+/* ---------- 執筆者 ---------- */
+.lig-art__author{display:flex;gap:20px;align-items:flex-start;margin:64px 0 0;padding:24px;background:#f5f5f7}
+.lig-art__author img{flex:0 0 80px;width:80px;height:80px;border-radius:50%;object-fit:cover}
+.lig-art__author-body{flex:1;min-width:0}
+.lig-art .lig-art__author-label{font-size:12px;font-weight:700;letter-spacing:.1em;color:#777;margin:0}
+.lig-art .lig-art__author-name{font-size:17px;font-weight:700;margin:0 0 6px}
+.lig-art .lig-art__author-text{font-size:14px;line-height:1.8;margin:0}
+
+/* ---------- スマホ ---------- */
+@media (max-width:767px){
+  .article-detail-box .article-title{font-size:22px}
+  .lig-art,.lig-art p{font-size:15px}
+  .lig-art .lig-art__lead{font-size:15px}
+  .lig-art h3{font-size:19px;margin:56px 0 22px;padding:12px 14px}
+  .lig-art h4{font-size:17px;margin:40px 0 16px}
+  .lig-art h5{font-size:16px}
+  .lig-art__toc,.lig-art__box{padding:18px}
+  .lig-art table{font-size:14px;min-width:520px}
+  .lig-art th,.lig-art td{padding:10px}
+  .lig-art__profile{flex-direction:column;align-items:center;padding:20px}
+  .lig-art__profile-img{flex-basis:auto}
+  .lig-art__profile-img img{width:96px;height:96px}
+  .lig-art__profile-body{width:100%}
+  .lig-art__change{grid-template-columns:1fr;grid-template-rows:auto 32px auto}
+  .lig-art__change-arrow::before{transform:translate(-50%,-70%) rotate(135deg)}
+  .lig-art__talk{gap:10px}
+  .lig-art__talk-who{flex-basis:52px;font-size:11px}
+  .lig-art__talk-who img{width:48px;height:48px}
+  .lig-art__cta{padding:28px 18px}
+  .lig-art .lig-art__cta-ttl{font-size:17px}
+  .lig-art a.lig-art__btn{display:block;min-width:0;width:100%}
+  .lig-art__cta-btns{flex-direction:column}
+  .lig-art__author{flex-direction:column;align-items:center}
+  .lig-art__author-body{width:100%}
+  .lig-art ol.lig-art__steps>li{padding:16px 16px 16px 60px}
+  .lig-art ol.lig-art__steps>li::before{left:12px;width:34px;height:34px;line-height:34px}
+}
