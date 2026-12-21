@@ -106,9 +106,11 @@
         else if (key === '年収上限') { hi = yen(val); rowsS[r].style.display = 'none'; }
         else if (key === '給与形態') { unit = val; rowsS[r].style.display = 'none'; }
       }
+      /* 給与形態 is only filled for back-filled jobs; jobs synced from PORTERS carry the two amounts only,
+         so an amount of 1.5 million yen or more is read as a yearly figure (monthly wages are far below it). */
       var s = null;
-      if (unit) {
-        if (unit === '年収' && lo >= 1500000 && lo <= 50000000) {
+      if (unit || !isNaN(lo)) {
+        if ((!unit || unit === '年収') && lo >= 1500000 && lo <= 50000000) {
           s = { lo: Math.round(lo / 10000), hi: hi >= lo && hi <= 99990000 ? Math.round(hi / 10000) : null, exact: hi === lo };
         }
       } else {
