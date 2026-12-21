@@ -47,7 +47,7 @@
     var t = String(raw || '').replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); })
       .replace(/，/g, ',').replace(/\s+/g, '');
     var N = '([\\d,]+(?:\\.\\d+)?)', U = '(万円|万|円)';
-    var range = new RegExp(N + U + '?(?:[〜～~\\-－ー―–]|から)' + N + U), single = new RegExp(N + U);
+    var range = new RegExp(N + U + '?(?:[〜～~\\-－ー―–]|から)' + N + U);
     var monthly = /月給|月収|月額|時給|日給/;
     var i = t.search(/年収(?!例)/); /* 年収例 is an example, not the offered range */
     /* 1st: right after the word 年収 / 2nd: the head of the text, unless a monthly wage comes first */
@@ -57,7 +57,7 @@
     var m = null, lo, hi = null;
     for (var k = 0; k < segs.length && !m; k++) {
       var seg = segs[k][0];
-      var r = seg.match(range) || seg.match(single);
+      var r = seg.match(range); /* only a stated range (lower - upper) is shown; a single figure is not */
       if (!r) continue;
       if (segs[k][1] && monthly.test(seg.slice(0, r.index))) continue;
       m = r;
@@ -66,7 +66,7 @@
     if (m.length > 3) { lo = toMan(m[1], m[2] || m[4]); hi = toMan(m[3], m[4]); }
     else lo = toMan(m[1], m[2]);
     if (lo == null || lo < 150 || lo > 5000) return null;
-    if (hi != null && (hi < lo || hi > 9999)) hi = null;
+    if (hi == null || hi < lo || hi > 9999) return null;
     return { lo: Math.round(lo), hi: hi == null ? null : Math.round(hi) };
   }
   function salaryLabel(s) {
