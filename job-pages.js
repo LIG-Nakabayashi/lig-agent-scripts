@@ -83,19 +83,13 @@
   function listCards() {
     var cards = D.querySelectorAll('.mod-jobResultBox');
     if (!cards.length) return;
-    addStyle('lig-jp-style-list', [
-      '.lig-sal{display:inline-flex;align-items:baseline;gap:8px;margin:6px 0 10px;padding:6px 12px;background:#f0f0ff;border-left:3px solid #2d2dff;border-radius:2px;line-height:1.4}',
-      '.lig-sal__l{font-size:11px;font-weight:700;color:#2d2dff}',
-      '.lig-sal__v{font-size:17px;font-weight:700;color:#0d0d0d}',
-      '@media(max-width:767px){.lig-sal__v{font-size:15px}}'
-    ].join(''));
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
       if (c.querySelector('.lig-sal')) continue;
       var tbl = c.querySelector('table.mod-table2');
       if (!tbl) continue;
       /* 1st choice: the structured fields synced from PORTERS (年収下限 / 年収上限 / 給与形態).
-         Their raw rows are always hidden; the badge is built from them when the unit is 年収.
+         Their raw rows are always hidden; the 想定年収 row is built from them when the unit is 年収.
          Text parsing of 給与 is only a fallback for jobs whose structured fields are still empty. */
       var unit = '', lo = NaN, hi = NaN, rowsS = tbl.querySelectorAll('tr');
       for (var r = 0; r < rowsS.length; r++) {
@@ -117,17 +111,24 @@
         s = parseSalary(rowText(tbl, '給与'));
       }
       if (!s) continue;
-      var b = el('div', 'lig-sal');
-      b.appendChild(el('span', 'lig-sal__l', '想定年収'));
-      b.appendChild(el('span', 'lig-sal__v', salaryLabel(s)));
-      /* the badge replaces the long 給与 row, so the salary is shown once per card */
-      var ths = tbl.querySelectorAll('th');
+      /* shown as an ordinary table row (same look as 職種・雇用形態), in the place of the long 給与 row,
+         so the salary is shown once per card */
+      var wageRow = null, ref = null, ths = tbl.querySelectorAll('th');
       for (var j = 0; j < ths.length; j++) {
-        if (ths[j].textContent.trim() === '給与') ths[j].parentElement.style.display = 'none';
+        var k = ths[j].textContent.trim();
+        if (k === '給与') { wageRow = ths[j].parentElement; wageRow.style.display = 'none'; }
+        else if (!ref && ths[j].parentElement.style.display !== 'none') ref = ths[j].parentElement;
       }
-      var anchor = c.querySelector('.job-excerpt-wrap');
-      if (anchor) anchor.parentElement.insertBefore(b, anchor.nextSibling);
-      else tbl.parentElement.insertBefore(b, tbl);
+      var row = el('tr', 'lig-sal');
+      var th = el('th', '', '想定年収'), td = el('td', '', salaryLabel(s));
+      if (ref) {
+        th.className = ref.querySelector('th').className;
+        td.className = ref.querySelector('td').className;
+      }
+      row.appendChild(th);
+      row.appendChild(td);
+      if (wageRow) wageRow.parentNode.insertBefore(row, wageRow);
+      else (tbl.tBodies[0] || tbl).appendChild(row);
     }
   }
 
