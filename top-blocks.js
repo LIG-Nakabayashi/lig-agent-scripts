@@ -20,7 +20,7 @@
     { name: 'マーケター特集', alt: '戦略で売上をつくる マーケター特集', href: '/zenkoku/MB5', img: 'cat-marketer.jpg' }
   ];
   var AGENT = {
-    title: 'キャリアデザイナー紹介',
+    title: 'サービス概要',
     lead: '制作現場を知るキャリアデザイナーが、あなたの転職をサポートします',
     text: 'LIG Agentは、Web制作会社のLIGが運営するクリエイター向けの転職エージェントです。キャリアの相談から求人紹介、ポートフォリオ添削、内定後の条件交渉まで、すべて無料でサポートします。',
     img: '/systemdata/free-content/2026-12-10_b0453a5ee9ea39311ef0c93ade3556b1.png?public=1',

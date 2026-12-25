@@ -10,7 +10,7 @@ LIG Agent ポータルサイト（https://re-new.liginc.co.jp/ ・jobMAKER）の
 | `custom-late.css` | Google Analyticsタグ | TOPの非公開求人CTA、検索結果ページの検索条件表示 |
 | `head.js` | Google Analyticsタグ | 企業情報→求人取扱企業、特定求人の動画・「会社を知る」、非公開求人CTA、注目求人ランダム表示、検索条件表示、マーブルデザイン求人の雇用形態注記、スカウト導線非表示 |
 | `job-dd.js` | 外部ファイルの事前読み込みタグ | 会員登録フォームの職種ドロップダウン |
-| `top-blocks.js` | Google Analyticsタグ | TOPの「職種から求人を探す」バナー4枚（画像は `img/`）、キャリアデザイナー紹介、企業インタビュー（記事4件はファイル内に直接記載。入れ替えるときは `INTERVIEWS` を書き換える） |
+| `top-blocks.js` | Google Analyticsタグ | TOPの「職種から求人を探す」バナー4枚（画像は `img/`）、サービス概要、企業インタビュー（記事4件はファイル内に直接記載。入れ替えるときは `INTERVIEWS` を書き換える） |
 | `job-pages.js` | Google Analyticsタグ | 求人一覧カードの想定年収表示、求人詳細の「この求人に近い条件で探す」内部リンク（こだわり条件は会員のみ）、関連求人の画像代替テキスト |
 | `search-modal.js` | Google Analyticsタグ | 検索モーダル（職種・会社形態・キーワード・雇用形態など）の項目名リンクを、押したら遷移せずチェックが入る動きに変更（リンク自体はHTMLに残す） |
 | `article.css` | （未設置） | 記事ページ（/articles/〜）本文用のスタイル。本文を `<div class="lig-art">` で囲んで使う |
